@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="plugin" group="gridbox-integrations" method="upgrade">
+    <name>Gridbox Integrations - CustomPay</name>
+    <author>Author</author>
+    <authorEmail>author@email.com</authorEmail>
+    <authorUrl>https://www.domain.com</authorUrl>
+    <creationDate>2026-12-23</creationDate>
+    <copyright>(C) 2026 Author</copyright>
+    <license>GNU General Public License version 2 or later</license>
+    <version>1.1.0</version>
+    <description>Custom payment gateway for Gridbox store.</description>
+    <namespace path="src">Joomla\Plugin\GridboxIntegrations\CustomPay</namespace>
+
+    <files>
+        <folder plugin="custompay">services</folder>
+        <folder>src</folder>
+    </files>
+</extension>
