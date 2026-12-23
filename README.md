@@ -2,7 +2,7 @@
 
 Starter plugin for building a custom payment gateway for **[Gridbox](https://www.balbooa.com/gridbox)**.
 
-This repository contains a working sample gateway — **CustomPay** — that shows how to connect any payment provider to the Gridbox store. Use it as a starting point for your own gateway.
+This repository contains a working sample gateway — **CustomPay** — that shows how to connect any payment provider to the Gridbox store through the Gridbox Payment API. Use it as a starting point for your own gateway.
 
 <br>
 
@@ -19,8 +19,8 @@ This repository contains a working sample gateway — **CustomPay** — that sho
 The guide explains everything you need to build and ship your own gateway:
 
 * How the Gridbox payment flow works — from checkout to webhook
-* `PaymentInterface` and `BasePayment` API reference
-* How to register a gateway so it survives Gridbox updates
+* `PaymentInterface`, `BasePayment` and `PaymentSettings` API reference
+* How to register a gateway as a `gridbox-integrations` plugin
 * Step-by-step code for every plugin file
 * Webhook security rules and testing
 * Troubleshooting and known limitations
@@ -28,12 +28,31 @@ The guide explains everything you need to build and ship your own gateway:
 <br>
 <br>
 
+## 🧩 Plugin Structure
+
+| File | Purpose |
+|---|---|
+| `custompay.xml` | Plugin manifest, group `gridbox-integrations` |
+| `services/provider.php` | Registers the plugin in Joomla |
+| `src/Extension/CustomPay.php` | Registers the gateway in Gridbox |
+| `src/Extension/CustomPaySettings.php` | Settings fields shown in Store → Payment Methods |
+| `src/Extension/CustomPayPayment.php` | Payment logic: checkout, webhook and return |
+
+<br>
+<br>
+
 ## 📥 Installing
 
-1. Download `plg_system_custompay.zip` from [Releases](../../releases).
+1. Download `plg_gridbox_integrations_custompay.zip` from [Releases](../../releases).
 2. In your Joomla administrator panel, go to **System → Install → Extensions** and upload the file.
-3. Open **Gridbox → Store → Payment Methods** — CustomPay appears in the list.
-4. Open it, enter your keys, choose **Sandbox** for testing, then save and publish.
+3. Go to **System → Manage → Plugins**, find **Gridbox Integrations - CustomPay** and enable it.
+4. Open **Gridbox → Store → Payment Methods** — CustomPay appears in the list.
+5. Open it, enter your keys, choose **Sandbox** for testing, then save and publish.
+
+<br>
+
+> **Upgrading from CustomPay 1.0.x?**
+> Version 1.1.0 is a `gridbox-integrations` plugin and replaces the old `system` plugin. Uninstall **Gridbox Payment Methods - CustomPay** first, then install the new version. Your payment method settings are kept.
 
 <br>
 <br>
