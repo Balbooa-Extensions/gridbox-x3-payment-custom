@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Package Version (e.g. 1.0.1)'
+        description: 'Package Version (e.g. 1.1.0)'
         required: true
-        default: '1.0.0'
+        default: '1.1.0'
         type: string
 
 jobs:
@@ -18,9 +18,9 @@ jobs:
       contents: write
 
     env:
-      PLUGIN_DIR: plg_system_custompay
+      PLUGIN_DIR: plg_gridbox_integrations_custompay
       MANIFEST: custompay.xml
-      ZIP_NAME: plg_system_custompay.zip
+      ZIP_NAME: plg_gridbox_integrations_custompay.zip
 
     steps:
       - name: Checkout Repository
